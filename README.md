@@ -18,14 +18,45 @@ Install it with a sideloading app such as Downloader, or over adb: `adb install 
 
 ## What's different from SmartTube
 
-- **Opens on Search.** Searches lean toward karaoke versions automatically.
-- **Voice search.** Press the mic button on the remote once and say a song.
-- **Song queue.** Long-press any song to add it to the queue. An *Up next* panel shows what's coming.
-- **Now-playing bar.** A bar along the bottom shows the song that's playing, with previous, play/pause and next buttons. Press Down three times quickly to jump to it.
-- **Suggestions from your last song.** An empty Search screen shows karaoke songs from the channel of the song you played last.
-- **Simpler player.** Only the song title and singer are shown, with fewer buttons. An HD button opens quality options (Auto / High / Low).
-- **Aeri Light theme.** A clean light theme with thin-line icons, a simpler sidebar and square cards, tuned to scroll smoothly on low-end TV boxes.
-- **No accidental exits.** Back on the first screen asks "Exit SmartTubeTV?" before closing.
+### Search and voice
+- **Opens straight to Search**, the main screen for picking songs.
+- **Searches lean toward karaoke versions.** "karaoke" is added to every search automatically.
+- **Voice search with the remote.** Press the remote's mic button once and say a song; no need to hold it.
+- **Suggestions from your last song.** An empty Search screen shows karaoke songs from the channel of the last song you played ("Because you played …"), or popular music if you haven't played anything yet.
+- **Readable search suggestions.** The selected suggestion is red with white text (it used to be white on white).
+
+### Song queue
+- **Long-press any song to add it to the queue.**
+- **Up next panel** in the player shows the songs coming next.
+- **Now-playing bar.** While a song plays in the background, a full-width bar along the bottom shows its thumbnail, title, singer and time, with previous, play/pause and next buttons. Press Down three times quickly to jump to it.
+
+### Player
+- **Only the title and singer** are shown, without views, likes or subscriber counts.
+- **Fewer buttons:** play/pause, previous, next, repeat, queue, and an **HD** button that opens quality options (Auto / High / Low). The Search button is removed.
+- **Smaller, thin-line icons and smaller text.** The time and quality text on the right is smaller and dimmed.
+
+### Look and feel
+- **Aeri Light theme** (default): a clean light theme with soft grey buttons and no shadows.
+- **Thin-line icons** throughout the sidebar, settings, search bar, header and player.
+- **Simpler sidebar**: Home, Music, Subscriptions, History, Playlists, Playback queue and Settings, with a soft rounded highlight on the selected item.
+- **Compact cards**: square corners, with one line each for the title and for the singer and details. Long titles scroll when you select the card.
+- **No black bars on cards.** Letterboxed videos have their black bars cropped from the thumbnail.
+- **Smaller loading spinner** in the theme's accent color.
+- **New launcher banner and logo**: a red TV with a microphone and "TV".
+- **Home works without signing in.** It shows suggested music videos instead of a sign-in screen.
+
+### Navigation
+- **No accidental exits.** Back on the first screen asks "Exit SmartTubeTV?"; choose OK to close.
+- **The mic key never leaves the app.** The remote's search/mic key starts voice search inside SmartTubeTV.
+
+### Speed (tested on a low-end Google TV box)
+- **Smoother scrolling.** Square cards and fewer drawing layers mean less work for weak TV graphics chips.
+- **Thumbnails stay in memory**, so scrolling back doesn't load them again.
+- **The now-playing bar** only redraws what changed, and stops updating when it's hidden.
+
+### Fixes
+- Fixed a crash when opening the player.
+- Fixed "null" titles in the header's "back to the song" button and in the now-playing bar.
 
 SmartTubeTV installs as its own app (`app.smarttubetv`), so it can sit alongside the original SmartTube.
 
