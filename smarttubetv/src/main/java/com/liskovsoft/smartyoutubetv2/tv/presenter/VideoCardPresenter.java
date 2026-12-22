@@ -161,6 +161,7 @@ public class VideoCardPresenter extends LongClickPresenter {
                 //.placeholder(mDefaultCardImage)
                 .apply(ViewUtil.glideOptions())
                 .placeholder(mPlaceholder)
+                .transform(new com.liskovsoft.smartyoutubetv2.tv.util.TrimBlackBars())
                 .skipMemoryCache(false) // Videoke fork: static thumbnails, so keep decoded ones in memory instead of re-decoding on every scroll
                 // improve image compression on low end devices
                 .override(mWidth, mHeight)
