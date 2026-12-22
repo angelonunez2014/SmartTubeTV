@@ -2,6 +2,10 @@
 
 SmartTubeTV is a fork of [SmartTube](https://github.com/yuliskov/SmartTube) made for **videoke (karaoke) nights** on Android TV and Google TV boxes, easy to use with just the remote.
 
+![SmartTubeTV Home](./images/smarttubetv_home.jpg)
+
+![SmartTubeTV Search](./images/smarttubetv_search.jpg)
+
 ## Download
 
 Get the latest APK from [Releases](https://github.com/angelonunez2014/SmartTubeTV/releases):
