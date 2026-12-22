@@ -6,6 +6,8 @@ SmartTubeTV is a fork of [SmartTube](https://github.com/yuliskov/SmartTube) made
 
 ![SmartTubeTV Search](./images/smarttubetv_search.jpg)
 
+![SmartTubeTV now-playing bar](./images/smarttubetv_now_playing.jpg)
+
 ## Download
 
 Get the latest APK from [Releases](https://github.com/angelonunez2014/SmartTubeTV/releases):

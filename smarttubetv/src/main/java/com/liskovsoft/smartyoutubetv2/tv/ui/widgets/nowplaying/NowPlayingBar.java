@@ -79,8 +79,9 @@ public class NowPlayingBar extends FrameLayout {
         mAuthor.setAlpha(0.7f);
         texts.addView(mTitle);
         texts.addView(mAuthor);
-        mTitle.setMaxWidth(dp(320));
-        mAuthor.setMaxWidth(dp(320));
+        // Fixed width: a wrap_content title kept the width of the first text it got (the app name) and cut the real title
+        mTitle.setWidth(dp(320));
+        mAuthor.setWidth(dp(320));
         info.addView(texts, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         LayoutParams infoParams = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.START | Gravity.CENTER_VERTICAL);
