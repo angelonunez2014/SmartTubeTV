@@ -109,6 +109,9 @@ android {
 
             if (keystorePropertiesFile.exists()) {
                 signingConfig signingConfigs.release
+            } else {
+                // Videoke fork: no release key, sign with the debug key so the faster release build installs over debug
+                signingConfig signingConfigs.debug
             }
         }
         // Use same key for release and debug for testing
