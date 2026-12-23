@@ -82,6 +82,12 @@ public class IntentExtractor {
      * Amazon: youtube://search?query=linkin+park&isVoice=true
      */
     public static String extractSearchText(Intent intent) {
+        // Assistant / system search intents carry the spoken text in the "query" extra
+        String query = intent != null ? intent.getStringExtra(android.app.SearchManager.QUERY) : null;
+        if (query != null && !query.trim().isEmpty()) {
+            return query;
+        }
+
         if (isEmptyIntent(intent)) {
             return null;
         }

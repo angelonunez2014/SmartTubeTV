@@ -639,6 +639,7 @@
     <string name="color_scheme_aeri" translatable="false">Aeri</string>
     <string name="color_scheme_aeri_light" translatable="false">Aeri Light</string>
     <string name="videoke_exit_prompt" translatable="false">Exit SmartTubeTV?</string>
+    <string name="videoke_mic_bypass_desc" translatable="false">Lets the remote mic button start SmartTubeTV voice search instead of Google Assistant while SmartTubeTV is open. It only looks at which app is on screen.</string>
     <string name="player_speed_per_channel">Per each channel</string>
     <string name="disable_popular_searches">Disable popular search queries</string>
     <string name="multi_profiles">Use separate settings per each account</string>

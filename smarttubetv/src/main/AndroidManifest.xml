@@ -92,6 +92,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
+            <!-- Videoke fork: Google Assistant voice searches ("query" extra) open in-app search -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+                <action android:name="com.google.android.gms.actions.SEARCH_ACTION"/>
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH"/>
+
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
             <!-- Process intents from other apps -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
@@ -320,6 +328,17 @@
             android:screenOrientation="unspecified"/>
 
         <!-- END Launchers -->
+        <!-- Videoke fork: makes the remote mic start in-app voice search on Assistant-only remotes -->
+        <service
+            android:name="com.liskovsoft.smartyoutubetv2.tv.util.MicBypassService"
+            android:label="SmartTubeTV mic button"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/mic_bypass_service"/>
+        </service>
     </application>
 
 </manifest>

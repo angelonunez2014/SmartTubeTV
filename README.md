@@ -10,13 +10,13 @@ SmartTubeTV is a fork of [SmartTube](https://github.com/yuliskov/SmartTube) made
 
 ## Download
 
-Get the latest APK (**v1.3**) from [Releases](https://github.com/angelonunez2014/SmartTubeTV/releases/latest):
+Get the latest APK (**v1.4**) from [Releases](https://github.com/angelonunez2014/SmartTubeTV/releases/latest):
 
 - **universal**: works on any device (pick this if unsure)
 - **armeabi-v7a**: most TV boxes
 - **arm64-v8a**: newer 64-bit devices
 
-Install it with a sideloading app such as Downloader, or over adb: `adb install -r <file>.apk`. v1.3 installs over v1.0–v1.2 and keeps your data.
+Install it with a sideloading app such as Downloader, or over adb: `adb install -r <file>.apk`. v1.4 installs over v1.0–v1.3 and keeps your data.
 
 ## What's different from SmartTube
 
@@ -24,6 +24,8 @@ Install it with a sideloading app such as Downloader, or over adb: `adb install 
 - **Opens straight to Search**, the main screen for picking songs.
 - **Searches lean toward karaoke versions.** "karaoke" is added to every search automatically.
 - **Voice search with the remote.** Press the remote's mic button once and say a song; no need to hold it.
+- **Remotes whose mic opens Google Assistant** (v1.4, e.g. Wanbo projectors): turn on **SmartTubeTV mic button** in Settings → Accessibility. While SmartTubeTV is open, it closes Assistant and starts SmartTubeTV's voice search instead.
+- **Assistant searches** sent to SmartTubeTV open its search results (v1.4).
 - **Suggestions from your last song.** An empty Search screen shows karaoke songs from the channel of the last song you played ("Because you played …"), or popular music if you haven't played anything yet.
 - **Readable search suggestions.** The selected suggestion is red with white text (it used to be white on white).
 
@@ -59,6 +61,7 @@ Install it with a sideloading app such as Downloader, or over adb: `adb install 
 
 ### Fixes
 - Fixed a crash when opening the player.
+- The app icon now matches the new microphone-TV logo (v1.4).
 - Fixed song titles being cut off in the now-playing bar (v1.2).
 - Fixed "null" titles in the header's "back to the song" button and in the now-playing bar.
 
