@@ -10,13 +10,13 @@ SmartTubeTV is a fork of [SmartTube](https://github.com/yuliskov/SmartTube) made
 
 ## Download
 
-Get the latest APK from [Releases](https://github.com/angelonunez2014/SmartTubeTV/releases):
+Get the latest APK (**v1.3**) from [Releases](https://github.com/angelonunez2014/SmartTubeTV/releases/latest):
 
 - **universal**: works on any device (pick this if unsure)
 - **armeabi-v7a**: most TV boxes
 - **arm64-v8a**: newer 64-bit devices
 
-Install it with a sideloading app such as Downloader, or over adb: `adb install -r <file>.apk`.
+Install it with a sideloading app such as Downloader, or over adb: `adb install -r <file>.apk`. v1.3 installs over v1.0–v1.2 and keeps your data.
 
 ## What's different from SmartTube
 
@@ -52,12 +52,14 @@ Install it with a sideloading app such as Downloader, or over adb: `adb install 
 - **The mic key never leaves the app.** The remote's search/mic key starts voice search inside SmartTubeTV.
 
 ### Speed (tested on a low-end Google TV box)
+- **Faster search and voice results (v1.3).** APKs are now release builds; the earlier debug builds logged every network response, which slowed the app down.
 - **Smoother scrolling.** Square cards and fewer drawing layers mean less work for weak TV graphics chips.
 - **Thumbnails stay in memory**, so scrolling back doesn't load them again.
 - **The now-playing bar** only redraws what changed, and stops updating when it's hidden.
 
 ### Fixes
 - Fixed a crash when opening the player.
+- Fixed song titles being cut off in the now-playing bar (v1.2).
 - Fixed "null" titles in the header's "back to the song" button and in the now-playing bar.
 
 SmartTubeTV installs as its own app (`app.smarttubetv`), so it can sit alongside the original SmartTube.
