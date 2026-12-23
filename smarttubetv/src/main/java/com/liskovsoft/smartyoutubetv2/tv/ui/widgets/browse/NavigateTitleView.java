@@ -243,8 +243,9 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
         mGlobalClock.setVisibility(mIsGlobalClockEnabled ? View.VISIBLE : View.GONE);
         mGlobalDate.setVisibility(mIsGlobalClockEnabled ? View.VISIBLE : View.GONE);
 
+        // Videoke fork: show the cached avatar at once, then refresh in case the engine fetched a new url
+        updateAccountIcon();
         Utils.postDelayed(this::updateAccountIcon, 1_000); // give a time to engine to fetch an updated icon url
-        //updateAccountIcon();
         updateLanguageIcon();
     }
 
@@ -293,7 +294,7 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
         Account current = MediaServiceManager.instance().getSelectedAccount();
 
         if (current != null && current.getAvatarImageUrl() != null) {
-            loadIcon(mAccountView, current.getAvatarImageUrl(), false);
+            loadIcon(mAccountView, current.getAvatarImageUrl(), true); // cached: the avatar url changes when the picture does
             String accountName = current.getName() != null ? current.getName() : current.getEmail();
             //TooltipCompatHandler.setTooltipText(mAccountView, Utils.updateTooltip(getContext(), accountName));
             TooltipCompatHandler.setTooltipText(mAccountView, accountName);
@@ -356,6 +357,7 @@ public class NavigateTitleView extends TitleView implements OnDataChange, Accoun
                 .load(url)
                 .apply(ViewUtil.glideOptions())
                 .diskCacheStrategy(useCache ? DiskCacheStrategy.ALL : DiskCacheStrategy.NONE)
+                .skipMemoryCache(!useCache)
                 .circleCrop() // resize image
                 .into(new SimpleTarget<Drawable>(iconWidth, iconHeight) {
                     @Override

@@ -126,6 +126,20 @@ public class SearchBar extends RelativeLayout {
     private String mTitle;
     private Drawable mBadgeDrawable;
     final Handler mHandler = new Handler();
+    String mLastPartialText;
+    // MOD: see onPartialResults
+    final Runnable mVoiceIdleSubmit = new Runnable() {
+        @Override
+        public void run() {
+            if (!mRecognizing || mLastPartialText == null || mLastPartialText.trim().isEmpty()) {
+                return;
+            }
+            mSearchQuery = mLastPartialText.trim();
+            stopRecognition();
+            mSearchTextEditor.setText(mSearchQuery);
+            submitQuery();
+        }
+    };
     private final InputMethodManager mInputMethodManager;
     boolean mAutoStartRecognition = false;
     private Drawable mBarBackground;
@@ -566,6 +580,8 @@ public class SearchBar extends RelativeLayout {
         if (DEBUG) Log.v(TAG, String.format("stopRecognition (listening: %s, recognizing: %s)",
                 mListening, mRecognizing));
 
+        mHandler.removeCallbacks(mVoiceIdleSubmit);
+
         if (!mRecognizing) return;
 
         // Edit text content was cleared when starting recognition; ensure the content is restored
@@ -744,6 +760,12 @@ public class SearchBar extends RelativeLayout {
                 if (DEBUG) Log.v(TAG, "onPartialResults pendingText " + pendingText);
 
                 mSearchTextEditor.updateRecognizedText(stableText, pendingText);
+
+                // MOD: some remotes (e.g. Wanbo projector) never send end-of-speech, so the
+                // recognizer listens until its 60s timeout. Submit once the words stop changing.
+                mLastPartialText = pendingText != null ? stableText + pendingText : stableText;
+                mHandler.removeCallbacks(mVoiceIdleSubmit);
+                mHandler.postDelayed(mVoiceIdleSubmit, 1500);
             }
 
             @Override
@@ -752,6 +774,7 @@ public class SearchBar extends RelativeLayout {
             }
         });
 
+        mLastPartialText = null;
         mListening = true;
         try {
             mSpeechRecognizer.startListening(recognizerIntent);
